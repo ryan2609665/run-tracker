@@ -12,13 +12,28 @@ void print_pace(double pace_seconds) {
 
 int main(void) { 
     printf ("Welcome to RunTracker!\n");
+
     double distance;
-printf("Enter distance in km: ");
-scanf("%lf", &distance);
     int duration;
+
+
+printf("Enter distance in km: ");
+if (scanf ("%lf", &distance) !=1) {
+    printf("Error: Invalid distance.\n");
+    return 1;
+}
+
 printf("Enter time duration in sec: ");
-scanf("%d", &duration);
-    print_pace(calculate_pace(distance, duration));
-    return 0;
+if (scanf ("%d", &duration) !=1) {
+    printf("Error: Invalid duration.\n");
+    return 1;
+}
+
+if (distance<= 0 || duration <= 0) { printf("Error: Distance and Duration must be positive.\n");
+return 1;
+}
+
+print_pace(calculate_pace(distance, duration));
+return 0;
 }
 
